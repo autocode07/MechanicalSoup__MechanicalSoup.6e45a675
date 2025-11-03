@@ -42,6 +42,12 @@ class Form(object):
         self.textarea = self.set_textarea
 
     def set_input(self, data):
+
+        for (name, value) in data.items():
+            i = self.form.find("input", {"name": name})
+            if not i:
+                raise InvalidFormMethod("No input field named " + name)
+            i["value"] = value
         """Fill-in a set of fields in a form.
 
         Example: filling-in a login/password form
@@ -54,12 +60,6 @@ class Form(object):
         value ``username``, and the input element named "password" and
         give it the value ``password``.
         """
-
-        for (name, value) in data.items():
-            i = self.form.find("input", {"name": name})
-            if not i:
-                raise InvalidFormMethod("No input field named " + name)
-            i["value"] = value
 
     def uncheck_all(self, name):
         """Remove the *checked*-attribute of all input elements with
