@@ -86,7 +86,7 @@ class Form(object):
                 continue
             except InvalidFormMethod:
                 pass
-            raise LinkNotFoundError("No input checkbox/radio named " + name)
+            raise LinkNotFoundError(name + "No input checkbox/radio named ")
 
     def set_checkbox(self, data, uncheck_other_boxes=True):
         """Set the *checked*-attribute of input elements of type "checkbox"
