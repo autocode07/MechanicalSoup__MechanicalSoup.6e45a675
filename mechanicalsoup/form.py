@@ -77,16 +77,11 @@ class Form(object):
         """
         for (name, value) in data.items():
             try:
+                # Try checkbox first with uncheck_other_boxes=False
                 self.set_checkbox({name: value}, uncheck_other_boxes=False)
-                continue
             except InvalidFormMethod:
-                pass
-            try:
+                # If not a checkbox, try radio button
                 self.set_radio({name: value})
-                continue
-            except InvalidFormMethod:
-                pass
-            raise LinkNotFoundError("No input checkbox/radio named " + name)
 
     def set_checkbox(self, data, uncheck_other_boxes=True):
         """Set the *checked*-attribute of input elements of type "checkbox"
