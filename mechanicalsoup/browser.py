@@ -45,14 +45,6 @@ class Browser(object):
 
         self.soup_config = soup_config or dict()
 
-    @staticmethod
-    def add_soup(response, soup_config):
-        """Attaches a soup object to a requests response."""
-        if "text/html" in response.headers.get("Content-Type", ""):
-            response.soup = bs4.BeautifulSoup(response.content, **soup_config)
-        else:
-            response.soup = None
-
     def set_cookiejar(self, cookiejar):
         """Replaces the current cookiejar in the requests session. Since the
         session handles cookies automatically without calling this function,
@@ -219,6 +211,3 @@ class Browser(object):
             self.session.cookies.clear()
             self.session.close()
             self.session = None
-
-    def __del__(self):
-        self.close()
