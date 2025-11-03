@@ -54,12 +54,11 @@ class Form(object):
         value ``username``, and the input element named "password" and
         give it the value ``password``.
         """
-
         for (name, value) in data.items():
-            i = self.form.find("input", {"name": name})
-            if not i:
-                raise InvalidFormMethod("No input field named " + name)
-            i["value"] = value
+            input_element = self.form.find("input", {"name": name})
+            if not input_element:
+                raise InvalidFormMethod("No input named " + name)
+            input_element["value"] = str(value)
 
     def uncheck_all(self, name):
         """Remove the *checked*-attribute of all input elements with
