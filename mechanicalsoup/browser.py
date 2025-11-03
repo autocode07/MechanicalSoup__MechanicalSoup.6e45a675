@@ -177,9 +177,9 @@ class Browser(object):
                 data[name] = values[-1]
 
         if method.lower() == "get":
-            kwargs["params"] = data
-        else:
             kwargs["data"] = data
+        else:
+            kwargs["params"] = data
 
         return requests.Request(method, url, files=files, **kwargs)
 
