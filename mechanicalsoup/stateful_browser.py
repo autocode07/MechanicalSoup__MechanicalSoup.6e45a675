@@ -178,16 +178,10 @@ class StatefulBrowser(Browser):
         to :func:`Form.choose_submit` on the current form to choose between
         them. All other arguments are forwarded to :func:`Browser.submit`.
         """
+        form = self.get_current_form()
         if btnName is not None:
-            self.get_current_form().choose_submit(btnName)
-
-        resp = self.submit(self.__current_form,
-                           url=self.__current_url,
-                           *args, **kwargs)
-        self.__current_url = resp.url
-        self.__current_page = resp.soup
-        self.__current_form = None
-        return resp
+            form.choose_submit(btnName)
+        return self.submit(form, *args, **kwargs)
 
     def list_links(self, *args, **kwargs):
         """Display the list of links in the current page. Arguments are
