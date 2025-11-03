@@ -15,7 +15,7 @@ class InvalidFormMethod(LinkNotFoundError):
     pass
 
 
-class Form(object):
+class Form():
     """Build a fillable form.
 
     :param form: A bs4.element.Tag corresponding to an HTML form element.
