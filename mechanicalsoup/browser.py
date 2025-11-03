@@ -33,8 +33,6 @@ class Browser(object):
 
     def __init__(self, session=None, soup_config=None, requests_adapters=None,
                  raise_on_404=False, user_agent=None):
-
-        self.__raise_on_404 = raise_on_404
         self.session = session or requests.Session()
 
         self.set_user_agent(user_agent)
@@ -42,8 +40,6 @@ class Browser(object):
         if requests_adapters is not None:
             for adaptee, adapter in requests_adapters.items():
                 self.session.mount(adaptee, adapter)
-
-        self.soup_config = soup_config or dict()
 
     @staticmethod
     def add_soup(response, soup_config):
