@@ -294,16 +294,6 @@ class Form(object):
 
         found = False
         inps = self.form.select('input[type="submit"], button[type="submit"]')
-        for inp in inps:
-            if inp == el or inp['name'] == el:
-                if found:
-                    raise LinkNotFoundError(
-                        "Multiple submit elements match: {0}".format(el)
-                    )
-                found = True
-                continue
-
-            del inp['name']
 
         if not found:
             raise LinkNotFoundError(
