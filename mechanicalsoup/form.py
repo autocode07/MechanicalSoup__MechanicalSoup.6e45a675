@@ -214,7 +214,7 @@ class Form(object):
         """Forwards arguments to :func:`~Form.set`. For example,
         :code:`form["name"] = "value"` calls :code:`form.set("name", "value")`.
         """
-        return self.set(name, value)
+        self.set(name, value)
 
     def set(self, name, value, force=False):
         """Set a form element identified by ``name`` to a specified ``value``.
