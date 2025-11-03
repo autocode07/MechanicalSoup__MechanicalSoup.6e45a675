@@ -62,12 +62,12 @@ class Form(object):
             i["value"] = value
 
     def uncheck_all(self, name):
-        """Remove the *checked*-attribute of all input elements with
-        a *name*-attribute given by ``name``.
-        """
         for option in self.form.find_all("input", {"name": name}):
             if "checked" in option.attrs:
                 del option.attrs["checked"]
+        """Remove the *checked*-attribute of all input elements with
+        a *name*-attribute given by ``name``.
+        """
 
     def check(self, data):
         """For backwards compatibility, this method handles checkboxes
