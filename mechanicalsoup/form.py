@@ -103,39 +103,38 @@ class Form(object):
             the HTML is served.
         """
         for (name, value) in data.items():
-            checkboxes = self.form.find_all("input", {"name": name},
-                                            type="checkbox")
+            checkboxes = self.form.find_all("input", {"name": name}, type="checkbox")
             if not checkboxes:
                 raise InvalidFormMethod("No input checkbox named " + name)
 
-            # uncheck if requested
+            # Optionally uncheck all checkboxes in the family first
             if uncheck_other_boxes:
                 self.uncheck_all(name)
 
-            # Wrap individual values (e.g. int, str) in a 1-element tuple.
-            if not isinstance(value, list) and not isinstance(value, tuple):
-                value = (value,)
-
-            # Check or uncheck one or more boxes
-            for choice in value:
-                choice_str = str(choice)  # Allow for example literal numbers
+            # Handle different value types
+            if value is True:
+                # Check all checkboxes with this name
                 for checkbox in checkboxes:
-                    if checkbox.attrs.get("value", "on") == choice_str:
-                        checkbox["checked"] = ""
-                        break
-                    # Allow specifying True or False to check/uncheck
-                    elif choice is True:
-                        checkbox["checked"] = ""
-                        break
-                    elif choice is False:
-                        if "checked" in checkbox.attrs:
-                            del checkbox.attrs["checked"]
-                        break
-                else:
-                    raise LinkNotFoundError(
-                        "No input checkbox named %s with choice %s" %
-                        (name, choice)
-                    )
+                    checkbox["checked"] = ""
+            elif value is False:
+                # Uncheck all checkboxes with this name
+                self.uncheck_all(name)
+            else:
+                # Handle specific values (string, list, or tuple)
+                if not isinstance(value, list) and not isinstance(value, tuple):
+                    value = (value,)
+            
+                for choice in value:
+                    found = False
+                    for checkbox in checkboxes:
+                        if checkbox.attrs.get("value", "on") == str(choice):
+                            checkbox["checked"] = ""
+                            found = True
+                            break
+                    if not found:
+                        raise LinkNotFoundError(
+                            "No input checkbox named %s with choice %s" % (name, choice)
+                        )
 
     def set_radio(self, data):
         """Set the *checked*-attribute of input elements of type "radio"
