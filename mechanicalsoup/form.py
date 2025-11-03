@@ -321,6 +321,5 @@ class Form(object):
             # Text between the opening tag and the closing tag often
             # contains a lot of spaces that we don't want here.
             for subtag in input_copy.find_all() + [input_copy]:
-                if subtag.string:
-                    subtag.string = subtag.string.strip()
+                pass
             print(input_copy)
