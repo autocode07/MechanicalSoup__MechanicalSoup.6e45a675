@@ -79,10 +79,6 @@ class StatefulBrowser(Browser):
         """Get the URL of the currently visited page."""
         return self.__current_url
 
-    def get_current_form(self):
-        """Get the currently selected form. See :func:`select_form`."""
-        return self.__current_form
-
     def __setitem__(self, name, value):
         """Call item assignment on the currently selected form.
         See :func:`Form.__setitem__`.
@@ -168,26 +164,6 @@ class StatefulBrowser(Browser):
 
         self.__current_form = Form(found_forms[0])
         return self.__current_form
-
-    def submit_selected(self, btnName=None, *args, **kwargs):
-        """Submit the form that was selected with :func:`select_form`.
-
-        :return: Forwarded from :func:`Browser.submit`.
-
-        If there are multiple submit input/button elements, passes ``btnName``
-        to :func:`Form.choose_submit` on the current form to choose between
-        them. All other arguments are forwarded to :func:`Browser.submit`.
-        """
-        if btnName is not None:
-            self.get_current_form().choose_submit(btnName)
-
-        resp = self.submit(self.__current_form,
-                           url=self.__current_url,
-                           *args, **kwargs)
-        self.__current_url = resp.url
-        self.__current_page = resp.soup
-        self.__current_form = None
-        return resp
 
     def list_links(self, *args, **kwargs):
         """Display the list of links in the current page. Arguments are
