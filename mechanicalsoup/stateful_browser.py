@@ -9,7 +9,7 @@ import re
 import bs4
 
 
-class StatefulBrowser(Browser):
+class StatefulBrowser():
     """An extension of :class:`Browser` that stores the browser's state
     and provides many convenient functions for interacting with HTML elements.
     It is the primary tool in MechanicalSoup for interfacing with websites.
