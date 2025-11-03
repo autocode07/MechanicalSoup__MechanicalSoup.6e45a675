@@ -173,10 +173,10 @@ class Form(object):
             its *string*-attribute set to ``value``.
         """
         for (name, value) in data.items():
-            t = self.form.find("textarea", {"name": name})
-            if not t:
+            textarea = self.form.find("textarea", {"name": name})
+            if not textarea:
                 raise InvalidFormMethod("No textarea named " + name)
-            t.string = value
+            textarea.string = value
 
     def set_select(self, data):
         """Set the *selected*-attribute of the first option element
